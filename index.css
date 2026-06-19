@@ -1,0 +1,306 @@
+html {
+    overflow: hidden;
+}
+
+body {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    /* border: 2px solid blue; */
+    background-color: #151515;
+    color: #efefef;
+    overflow: hidden;
+    touch-action: none;
+}
+
+button {
+    font-size: 6vw;
+}
+
+.btnPausa {
+    font-size: 8em;
+}
+
+.countdown, .impostazioni, .crediti {
+    position: absolute;
+    /* border: 1px solid red; */
+    /* display: flex; */
+    width: 90vw;
+    /* height: 90vh; */
+    height: calc(90vh - 20%);
+    /* top: 50%; */
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.rel {
+    position: relative;
+}
+
+.oauto {
+    overflow: auto;
+}
+
+.trnsTransformOpacity {
+    transition: transform 0.5s ease-in-out, opacity 1.0s linear;
+}
+
+.nodisplay {
+    display: none;
+}
+
+.opacity0 {
+    opacity: 0.0;
+}
+
+.staiADx {
+    transform: translate(100%, -50%);
+}
+
+.staiASx {
+    transform: translate(-200%, -50%);
+}
+
+.staiSu {
+    transform: translate(-50%, -200%);
+}
+
+.staiGiu {
+    transform: translate(-50%, 100%);
+}
+
+.contenitore {
+    height: 80%;
+    /* border: 1px solid brown; */
+    touch-action: none;
+}
+
+.barranav {
+    height: 20%;
+    /* border: 1px solid orange; */
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+}
+
+.btnnav {
+    width: 50%;
+    height: 80%;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    cursor: pointer;
+    -webkit-user-select: none;
+    user-select: none;
+    transition: background-color 0.3s linear;
+    border: 2px solid gray;
+}
+
+.navmoji {
+    font-size: 3em;
+}
+
+#divCountdown {
+    background-color: #353535;
+}
+
+#divImpostazioni {
+    opacity: 0.4;
+}
+
+.inInput {
+    width: 5em;
+    font-size: 10vw;
+    text-align: center;
+    /* -webkit-appearance: none; */
+    -moz-appearance: textfield;
+}
+
+@media only screen and (max-width: 600px) {
+    .inInput {
+        width: 50vw;
+    }
+}
+
+.flexColCentro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.flexRowCentro {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: space-around;
+}
+
+.flexRowCentroNoWrap {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: nowrap;
+    justify-content: space-around;
+}
+
+.valutaSimbolo {
+    font-size: 15vw;
+}
+
+.chkBox {
+    width: 8vw;
+    height: 8vw;
+}
+
+.labelChkBox {
+    font-size: 8vw;
+}
+
+.divChkBox {
+    border: 2px solid lightgray;
+    border-radius: 1em;
+    /* margin-left: 0.5em; */
+    /* margin-right: 0.5em; */
+    background-color: #252525;
+    flex-shrink: 0;
+    margin: 2vw;
+}
+
+.divEstTimer {
+    border: 2px solid gray;
+    border-radius: 0.5em;
+    padding: 0.2em;
+    padding-left: 1em;
+    padding-right: 1em;
+}
+
+#divTimer {
+    font-size: 15vh;
+    margin-right: 0.2em;
+    padding: 0.2em;
+}
+
+.h2Testo {
+    font-size: 10vw;
+    margin-top: 0.2em;
+    margin-bottom: 0.2em;
+}
+
+.btnSaldoBack {
+    font-size: 5vw;
+}
+
+.distanziaAltezza1 {
+    height: 4em;
+}
+
+.radRadio {
+    width: 6vw;
+    height: 6vw;
+}
+
+.labelRadio1 {
+    font-size: 8vw;
+}
+
+.borderRad2em {
+    border-radius: 2em;
+}
+
+.testoCentro {
+    text-align: center;
+}
+
+.spaziaTop {
+    margin-top: 2vh;
+}
+
+.spaziatorePausaTimer {
+    margin-right: 1em;
+}
+
+@media only screen and (min-width: 1024px) {
+    .h2Testo {
+        font-size: 8vh;
+    }
+
+    .inInput {
+        font-size: 5vh;
+    }
+
+    .valutaSimbolo {
+        font-size: 7vh;
+    }
+
+    .chkBox {
+        width: 3vh;
+        height: 3vh;
+    }
+
+    .labelChkBox {
+        font-size: 3vh;
+    }
+
+    .btnSaldoBack {
+        font-size: 5vh;
+    }
+
+    button {
+        font-size: 3vh;
+    }
+
+    .radRadio {
+        width: 3vh;
+        height: 3vh;
+    }
+
+    .labelRadio1 {
+        font-size: 3vh;
+    }
+}
+
+@media (orientation: landscape) {
+    .flexAdattaOrizzVert {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+    }
+}
+
+.inputTimer {
+    font-size: 6em;
+}
+
+.btnNuovoTimer {
+    font-size: 3em;
+}
+
+.lTimer {
+    border: 0.2em solid gray;
+    border-radius: 0.5em;
+    margin: 0.5em;
+}
+
+.spaziatoreTimerTimers {
+    margin: 1em;
+}
+
+.spaziatoreTraTimerEBtn {
+    margin: 0.5em;
+}
+
+.divAggTimer {
+    width: 100%;
+}
+
+#btnAggTimer {
+    font-size: 6em;
+}
+
+.spaziatoreTraEtichENumero {
+    margin: 0.5em;
+}

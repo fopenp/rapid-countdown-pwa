@@ -1,0 +1,42 @@
+{
+    "name": "FopenP Rapid Countdown (PWA Edition)",
+    "short_name": "FopenP RC (PWA)",
+    "description": "Countdown timer for rapid usage.",
+    "scope": "/rapid-countdown-pwa/",
+    "start_url": "/rapid-countdown-pwa/",
+    "background_color": "#252525",
+    "theme_color": "#252525",
+    "icons": [
+        {
+            "src": "icone/fopenp-rapid-countdown-icona-01-48x48.png",
+            "type": "image/png",
+            "sizes": "48x48"
+        },
+        {
+            "src": "icone/fopenp-rapid-countdown-icona-01-64x64.png",
+            "type": "image/png",
+            "sizes": "64x64"
+        },
+        {
+            "src": "icone/fopenp-rapid-countdown-icona-01-128x128.png",
+            "type": "image/png",
+            "sizes": "128x128"
+        },
+        {
+            "src": "icone/fopenp-rapid-countdown-icona-01-256x256.png",
+            "type": "image/png",
+            "sizes": "256x256"
+        },
+        {
+            "src": "icone/fopenp-rapid-countdown-icona-01-512x512.png",
+            "type": "image/png",
+            "sizes": "512x512"
+        },
+        {
+            "src": "icona-rc-pwa.png",
+            "type": "image/png",
+            "sizes": "512x512"
+        }
+    ],
+    "display": "standalone"
+}

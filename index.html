@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>
+        let versione = "v0.0.1";
+        let i18n = {
+            "en": {
+                titolo: "FopenP Rapid Countdown (PWA Edition)",
+                versione: versione,
+                btnSaldo: "BALANCE",
+                btnCountdown: "COUNTDOWN",
+                btnPrev: "PREVIOUS",
+                btnImpostazioni: "SETTINGS",
+                btnCrediti: "CREDITS",
+                txtAvvisiSonori: "Sound Warnings:",
+                txtFormatoData: "Date Format:",
+                lblGGMMAA: "Day/Month/Year",
+                lblMMGGAA: "Month/Day/Year",
+                btnCancellaMovimenti: "DELETE TRANSACTIONS",
+                creditiWoT: `All Rights Reserved.<br><br>Original author: Fabio Pollini (a.k.a. FopenP)<br>
+        &lt;f.open.p@gmail.com&gt;<br>
+        <br>
+        IN NO EVENT SHALL THE AUTHORS OR DISTRIBUTORS BE LIABLE TO ANY PARTY
+FOR DIRECT, INDIRECT, SPECIAL, INCIDENTAL, OR CONSEQUENTIAL DAMAGES
+ARISING OUT OF THE USE OF THIS SOFTWARE, ITS DOCUMENTATION, OR ANY
+DERIVATIVES THEREOF, EVEN IF THE AUTHORS HAVE BEEN ADVISED OF THE
+POSSIBILITY OF SUCH DAMAGE.<br>
+<br>
+THE AUTHORS AND DISTRIBUTORS SPECIFICALLY DISCLAIM ANY WARRANTIES,
+INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT.  THIS SOFTWARE
+IS PROVIDED ON AN "AS IS" BASIS, AND THE AUTHORS AND DISTRIBUTORS HAVE
+NO OBLIGATION TO PROVIDE MAINTENANCE, SUPPORT, UPDATES, ENHANCEMENTS, OR
+MODIFICATIONS.`
+            },
+            "it": {
+                titolo: "FopenP Conto Alla Rovescia Rapido (Edizione PWA)",
+                versione: versione,
+                btnSaldo: "SALDO",
+                btnCountdown: "CONTO ALLA ROVESCIA",
+                btnPrev: "PRECEDENTE",
+                btnImpostazioni: "IMPOSTAZIONI",
+                btnCrediti: "CREDITI",
+                txtAvvisiSonori: "Avvisi sonori:",
+                txtFormatoData: "Formato della data:",
+                lblGGMMAA: "Giorno/Mese/Anno",
+                lblMMGGAA: "Mese/Giorno/Anno",
+                btnCancellaMovimenti: "CANCELLA MOVIMENTI",
+                creditiWoT: `Tutti i diritti riservati.<br><br>Original author: Fabio Pollini (a.k.a. FopenP)<br>
+        &lt;f.open.p@gmail.com&gt;<br>
+        <br>
+        IN NESSUN CASO GLI AUTORI O I DISTRIBUTORI DOVRANNO ESSERE
+        RESPONSABILI TRA LE PARTI PER DANNI DIRETTI, INDIRETTI, SPECIALI,
+        INCIDENTALI, O CONSEQUENZIALI DERIVANTI DALL'USO DI QUESTO SOFTWARE,
+        LA SUA DOCUMENTAZIONE, O I SUOI DERIVATI, ANCHE SE GLI AUTORI SONO STATI
+        AVVERTITI DELLA POSSIBILITA\' DI TALI DANNI.<br>
+        <br>
+        GLI AUTORI E I DISTRIBUTORI ESCLUDONO QUALSIASI GARANZIA, INCLUSA, MA NON LIMITATA A,
+        LE IMPLICITE GARANZIE DI COMMERCIABILITA', IDONEITA' PER UNO SCOPO PARTICOLARE,
+        E NON INFRANGIMENTO. QUESTO SOFTWARE VIENE FORNITO SU BASE "COSI' COM'E'",
+        E GLI AUTORI E DISTRIBUTORI NON HANNO OBBLIGHI PER FORNIRE MANUTENZIONE, SUPPORTO,
+        AGGIORNAMENTI, MIGLIORAMENTI O MODIFICHE.`
+            }
+        };
+    </script>
+    <script type="text/javascript" src="index.js"></script>
+    <script>caricaDalloStorage();</script>
+    <title>FopenP Rapid Countdown (PWA Edition)</title>
+    <script>document.title = i18n[lingua].titolo;</script>
+    <link rel="stylesheet" href="index.css">
+    <link rel="icon" href="icona-rc-pwa.png">
+    <link rel="apple-touch-icon" href="icone/fopenp-rapid-countdown-icona-01-180x180.png">
+    <link rel="manifest" href="/rapid-countdown-pwa/manifest.json">
+</head>
+<body>
+    <div class="contenitore">
+        <div id="countdown" class="countdown oauto trnsTransformOpacity">
+            <div class="rel flexColCentro flexAdattaOrizzVert">
+                <div class="divEstTimer flexRowCentro">
+                    <div id="btnPausa"><button class="btnPausa" onclick="premutoPausa();">⏯️</button></div>
+                    <div class="spaziatorePausaTimer"></div>
+                    <div id="divTimer">--:--</div>
+                </div>
+                <div class="spaziatoreTimerTimers"></div>
+                <div id="divTimers" class="flexColCentro">
+                    <!-- Qui ci vanno i timer -->
+                    <div id="lTimer1" class="lTimer flexRowCentroNoWrap">
+                        <div class="spaziatoreTraTimerEBtn"></div>
+                        <button class="btnNuovoTimer">🗑</button>
+                        <div class="spaziatoreTraTimerEBtn"></div>
+                        <input id="inTimer1" class="inputTimer" type="time">
+                        <div class="spaziatoreTraTimerEBtn"></div>
+                        <button class="btnNuovoTimer">🔼</button>
+                        <div class="spaziatoreTraTimerEBtn"></div>
+                    </div>
+                    <!-- In fondo ci va il bottone + per aggiungere un timer -->
+                    <div id="lTimerAgg" class="lTimer flexRowCentroNoWrap">
+                        <div id="lAggTimer" class="flexRowCentroNoWrap">
+                            <div class="divAggTimer">
+                                <button id="btnAggTimer">➕</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="impostazioni" class="impostazioni oauto trnsTransformOpacity opacity0" inert>
+            <div class="rel oauto">
+                <div class="flexColCentro">
+                    <button id="btnCrediti" onclick="barraNavPassaAlId(2);"></button>
+                    <script>document.getElementById("btnCrediti").textContent = i18n[lingua].btnCrediti;</script>
+                    <div class="flexRowCentro">
+                        <h2 id="txtAvvisiSonori" class="h2Testo">Avvisi sonori:</h2>
+                        <div class="spaziatoreTraEtichENumero"></div>
+                        <input id="numAvvisiSonori" type="number" min="0" max="20" class="h2Testo" value="3" onchange="cambiaNumAvvisiSonori();">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="crediti" class="crediti oauto trnsTransformOpacity opacity0" inert>
+            <div class="rel oauto">
+                <div class="flexColCentro">
+                    <button id="btnDaCreditiAImpostazioni" onclick="barraNavPassaAlId(1);"></button>
+                    <script>document.getElementById("btnDaCreditiAImpostazioni").textContent = i18n[lingua].btnPrev;</script>
+                    <h2 id="txtCreditiTitolo" class="testoCentro"></h2>
+                    <h2 id="txtCreditiVersione"></h2>
+                    <h2 id="txtCreditiWoT" style="text-align: center;"></h2>
+                    <script>
+                        document.getElementById("txtCreditiTitolo").textContent = i18n[lingua].titolo;
+                        document.getElementById("txtCreditiVersione").textContent = i18n[lingua].versione;
+                        document.getElementById("txtCreditiWoT").innerHTML = i18n[lingua].creditiWoT;
+                    </script>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="barranav">
+        <div id="divCountdown" class="btnnav" onclick="btnCountdown();">
+            <span class="navmoji">⏱️</span><br>
+            <span id="txtCountdown"></span>
+        </div>
+        <div id="divImpostazioni" class="btnnav" onclick="btnImpostazioni();">
+            <span class="navmoji">🛠️</span><br>
+            <span id="txtImpostazioni"></span>
+        </div>
+        <script>
+            document.getElementById("txtCountdown").textContent = i18n[lingua].btnCountdown;
+            document.getElementById("txtImpostazioni").textContent = i18n[lingua].btnImpostazioni;
+        </script>
+        <script>
+            inizializzaTimers();
+            aggiornaNumAvvisiSonori();
+            aggiungiEventiTouch();
+
+            if ("serviceWorker" in navigator) {
+                navigator.serviceWorker.register("/calculate-shopping-cost-pwa/sw.js", { scope: "/calculate-shopping-cost-pwa/" });
+                console.log("serviceWorker registrato.");
+            }
+            else {
+                console.log("serviceWorker non disponibile.");
+            }
+        </script>
+    </div>
+    <audio hidden id="suono1" src="suoni/suono-01-1sec.mp3"></audio>
+</body>
+</html>
