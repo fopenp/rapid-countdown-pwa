@@ -18,10 +18,6 @@ button {
     font-size: 6vw;
 }
 
-.btnPausa {
-    font-size: 8em;
-}
-
 .countdown, .impostazioni, .crediti {
     position: absolute;
     /* border: 1px solid red; */
@@ -266,13 +262,29 @@ button {
 @media (orientation: landscape) {
     .flexAdattaOrizzVert {
         display: flex;
-        flex-direction: row;
+        flex-direction: column;
         align-items: center;
+    }
+
+    .btnPausa {
+        font-size: 5vw;
+    }
+}
+
+@media (orientation: portrait) {
+    .flexAdattaOrizzVert {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .btnPausa {
+        font-size: 5vh;
     }
 }
 
 .inputTimer {
-    font-size: 6em;
+    font-size: 5vw;
 }
 
 .btnNuovoTimer {
@@ -303,4 +315,8 @@ button {
 
 .spaziatoreTraEtichENumero {
     margin: 0.5em;
+}
+
+.flexNoWrap {
+    flex-wrap: nowrap;
 }
