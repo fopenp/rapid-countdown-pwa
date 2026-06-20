@@ -259,25 +259,19 @@ button {
     }
 }
 
-@media (orientation: landscape) {
-    .flexAdattaOrizzVert {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-    }
+.flexAdattaOrizzVert {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
 
+@media (orientation: landscape) {
     .btnPausa {
         font-size: 5vw;
     }
 }
 
 @media (orientation: portrait) {
-    .flexAdattaOrizzVert {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-    }
-
     .btnPausa {
         font-size: 5vh;
     }

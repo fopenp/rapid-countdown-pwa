@@ -1,5 +1,5 @@
 const PERCORSO="/rapid-countdown-pwa";
-const VERSIONE="v1";
+const VERSIONE="v2";
 const NOME_CACHE=`rapid-countdown-pwa-${VERSIONE}`;
 
 const URLS = [
